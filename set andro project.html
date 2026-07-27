@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login System Python</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 30px;
+      width: 100%;
+      max-width: 400px>;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 24px;
+      color: #00d2ff;
+      letter-spacing: 1px;
+    }
+
+    /* Form Login */
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      outline: none;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus {
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 10px #00d2ff;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    #pesan-error {
+      color: #ff4d4d;
+      font-size: 13px;
+      text-align: center;
+      margin-top: 15px;
+      display: none;
+    }
+
+    /* Menu Informasi (Awalnya tersembunyi) */
+    #dashboard-section {
+      display: none;
+    }
+
+    .menu-btn {
+      background: rgba(255, 255, 255, 0.1);
+      margin-bottom: 10px;
+      text-align: left;
+      font-size: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .menu-btn:hover {
+      background: rgba(0, 210, 255, 0.3);
+    }
+
+    .detail-card {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      border-left: 4px solid #00d2ff;
+      display: none;
+    }
+
+    .detail-card h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: #00d2ff;
+      text-transform: uppercase;
+    }
+
+    .detail-card ul {
+      list-style-type: none;
+    }
+
+    .detail-card li {
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- SECTION 1: LOGIN -->
+    <div id="login-section">
+      <h2>LOGIN SYSTEM</h2>
+      <div class="input-group">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Masukkan username">
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Masukkan password">
+      </div>
+      <button onclick="prosesLogin()">Login</button>
+      <div id="pesan-error">Username / Password salah!<br>Silahkan coba lagi.</div>
+    </div>
+
+    <!-- SECTION 2: PILIHAN INFORMASI -->
+    <div id="dashboard-section">
+      <h2>PILIHAN INFORMASI</h2>
+      <button class="menu-btn" onclick="tampilkanDetail(1)">1. Set licin</button>
+      <button class="menu-btn" onclick="tampilkanDetail(2)">2. Sensivitas</button>
+      <button class="menu-btn" onclick="tampilkanDetail(3)">3. Set andro on point</button>
+
+      <!-- ISI MASING-MASING PILIHAN -->
+      <div id="detail-1" class="detail-card">
+        <h3>--- Set Andro licin ---</h3>
+        <ul>
+          <li>• DPI 500-600</li>
+          <li>• Log buffer off</li>
+          <li>• All skala off</li>
+          <li>• Prefrensi driver sistem</li>
+        </ul>
+      </div>
+
+      <div id="detail-2" class="detail-card">
+        <h3>--- Sensivitas ---</h3>
+        <ul>
+          <li> •200</li>
+          <li> •169</li>
+          <li> •128</li>
+          <li> •188</li>
+          <li> •126</li>
+        </ul>
+      </div>
+
+      <div id="detail-3" class="detail-card">
+        <h3>--- Set andro on point ---</h3>
+        <ul>
+          <li>• Dpi 490</li>
+          <li>•Log buffer 64k</li>
+          <li>•All skala 0,5</li>
+          <li>•Prefrensi driver sistem</li>
+        </ul
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Data login sesuai Python kamu
+    const usernameBenar = "hanxxproject";
+    const passwordBenar = "hanxx_private_project_";
+
+    function prosesLogin() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      const errorMsg = document.getElementById("pesan-error");
+
+      if (user === usernameBenar && pass === passwordBenar) {
+        // Sembunyikan Form Login & Tampilkan Menu
+        document.getElementById("login-section").style.display = "none";
+        document.getElementById("dashboard-section").style.display = "block";
+      } else {
+        // Tampilkan Pesan Error
+        errorMsg.style.display = "block";
+      }
+    }
+
+    function tampilkanDetail(pilihan) {
+      // Sembunyikan semua detail lebih dulu
+      document.getElementById("detail-1").style.display = "none";
+      document.getElementById("detail-2").style.display = "none";
+      document.getElementById("detail-3").style.display = "none";
+
+      // Tampilkan detail yang dipilih
+      document.getElementById("detail-" + pilihan).style.display = "block";
+    }
+  </script>
+</body>
+</html>
